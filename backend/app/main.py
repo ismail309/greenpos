@@ -1,4 +1,12 @@
-from menus.main_menu import main_menu
+from fastapi import FastAPI
+import app.core.models
+from app.features.auth.router import router as auth_router
 
-if __name__ == "__main__":
-    main_menu()
+app = FastAPI(title="GreenPOS API", version="1.0.0")
+
+app.include_router(auth_router)
+
+
+@app.get("/health")
+def health_check():
+    return {"status": "ok", "application": "GreenPOS"}
