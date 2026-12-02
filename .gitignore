@@ -1,0 +1,117 @@
+# ==========================
+# Operating System
+# ==========================
+
+.DS_Store
+Thumbs.db
+
+
+# ==========================
+# IDE / Editors
+# ==========================
+
+.vscode/
+.idea/
+
+*.swp
+*.swo
+
+
+# ==========================
+# Environment Variables
+# ==========================
+
+.env
+.env.*
+!.env.example
+
+
+# ==========================
+# Python Backend
+# ==========================
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Python build
+build/
+dist/
+*.egg-info/
+
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Type checking
+.mypy_cache/
+
+# Linting
+.ruff_cache/
+
+
+# ==========================
+# uv
+# ==========================
+
+# Keep uv.lock committed
+# Do NOT ignore:
+# uv.lock
+
+
+# ==========================
+# FastAPI / Backend
+# ==========================
+
+*.sqlite
+*.sqlite3
+
+# Local database files
+*.db
+
+
+# ==========================
+# Node / React / Vite
+# ==========================
+
+node_modules/
+
+dist/
+
+.vite/
+
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+
+# ==========================
+# Logs
+# ==========================
+
+*.log
+
+
+# ==========================
+# Uploads / Generated Files
+# ==========================
+
+uploads/
+storage/
+tmp/
+
+
+# ==========================
+# Database backups
+# ==========================
+
+*.backup
+*.bak
+*.dump
