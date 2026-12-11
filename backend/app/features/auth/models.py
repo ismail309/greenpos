@@ -1,8 +1,7 @@
 from typing import TYPE_CHECKING
-import uuid as uuid_lib
-from datetime import datetime
-
-
+from uuid import UUID, uuid4
+from sqlalchemy.dialects.postgresql import UUID as PG_UUID
+from datetime import datetime, timezone
 from sqlalchemy import String, ForeignKey, DateTime
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 from app.core.database import Base
@@ -19,9 +18,9 @@ class User(Base):
         primary_key=True, autoincrement=True, index=True
     )
 
-    uuid: Mapped[str] = mapped_column(
-        String(36),
-        default=lambda: str(uuid_lib.uuid4()),
+    uuid: Mapped[UUID] = mapped_column(
+        PG_UUID(as_uuid=True),
+        default=uuid4,
         unique=True,
         nullable=False,
         index=True,
@@ -35,14 +34,18 @@ class User(Base):
 
     first_name: Mapped[str] = mapped_column(String(100), nullable=False)
 
-    last_name: Mapped[str | None] = mapped_column(String(100), nullable=True)
+    last_name: Mapped[str] = mapped_column(String(100), nullable=False)
 
     sta_id: Mapped[int] = mapped_column(ForeignKey("statuses.sta_id"), nullable=False)
 
     status: Mapped["Status"] = relationship("Status", back_populates="users")
 
-    created_at: Mapped[datetime] = mapped_column(DateTime, default=datetime.utcnow)
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), default=lambda: datetime.now(timezone.utc)
+    )
 
     updated_at: Mapped[datetime] = mapped_column(
-        DateTime, default=datetime.utcnow, onupdate=datetime.utcnow
+        DateTime(timezone=True),
+        default=lambda: datetime.now(timezone.utc),
+        onupdate=lambda: datetime.now(timezone.utc),
     )

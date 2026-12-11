@@ -1,8 +1,8 @@
 """add statuses seed data
 
-Revision ID: 33013a49ff58
-Revises: 95e46870ed12
-Create Date: 2026-12-02 22:54:06.099284
+Revision ID: a569f6d791ca
+Revises: 724b357f522e
+Create Date: 2026-12-11 15:36:22.472607
 
 """
 
@@ -12,8 +12,8 @@ from alembic import op
 import sqlalchemy as sa
 
 # revision identifiers, used by Alembic.
-revision: str = "33013a49ff58"
-down_revision: Union[str, Sequence[str], None] = "95e46870ed12"
+revision: str = "a569f6d791ca"
+down_revision: Union[str, Sequence[str], None] = "724b357f522e"
 branch_labels: Union[str, Sequence[str], None] = None
 depends_on: Union[str, Sequence[str], None] = None
 

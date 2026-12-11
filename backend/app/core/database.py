@@ -1,18 +1,20 @@
 from sqlalchemy import create_engine
 from sqlalchemy.orm import sessionmaker, DeclarativeBase
-
 from app.core.config import settings
+from sqlalchemy.engine import URL
 
-connect_args = {}
+database_url = URL.create(
+    drivername="postgresql+psycopg",
+    username=settings.DB_USER,
+    password=settings.DB_PASSWORD,
+    host=settings.DB_HOST,
+    port=settings.DB_PORT,
+    database=settings.DB_NAME,
+)
 
-if settings.DATABASE_URL.startswith("sqlite"):
-    connect_args = {"check_same_thread": False}
+engine = create_engine(database_url)
 
-
-engine = create_engine(settings.DATABASE_URL, connect_args=connect_args)
-
-
-SessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)
+SessionLocal = sessionmaker(bind=engine, autocommit=False, autoflush=False)
 
 
 class Base(DeclarativeBase):
@@ -20,11 +22,8 @@ class Base(DeclarativeBase):
 
 
 def get_db():
-
     db = SessionLocal()
-
     try:
         yield db
-
     finally:
         db.close()

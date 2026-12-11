@@ -1,8 +1,8 @@
-"""create statuses and users table
+"""create user statuses table 
 
-Revision ID: 95e46870ed12
+Revision ID: 724b357f522e
 Revises: 
-Create Date: 2026-12-02 22:53:22.191234
+Create Date: 2026-12-11 14:42:53.228567
 
 """
 from typing import Sequence, Union
@@ -12,7 +12,7 @@ import sqlalchemy as sa
 
 
 # revision identifiers, used by Alembic.
-revision: str = '95e46870ed12'
+revision: str = '724b357f522e'
 down_revision: Union[str, Sequence[str], None] = None
 branch_labels: Union[str, Sequence[str], None] = None
 depends_on: Union[str, Sequence[str], None] = None
@@ -33,14 +33,14 @@ def upgrade() -> None:
     op.create_index(op.f('ix_statuses_sta_id'), 'statuses', ['sta_id'], unique=False)
     op.create_table('users',
     sa.Column('use_id', sa.Integer(), autoincrement=True, nullable=False),
-    sa.Column('uuid', sa.String(length=36), nullable=False),
+    sa.Column('uuid', sa.UUID(), nullable=False),
     sa.Column('email', sa.String(length=255), nullable=False),
     sa.Column('password_hash', sa.String(length=255), nullable=False),
     sa.Column('first_name', sa.String(length=100), nullable=False),
-    sa.Column('last_name', sa.String(length=100), nullable=True),
+    sa.Column('last_name', sa.String(length=100), nullable=False),
     sa.Column('sta_id', sa.Integer(), nullable=False),
-    sa.Column('created_at', sa.DateTime(), nullable=False),
-    sa.Column('updated_at', sa.DateTime(), nullable=False),
+    sa.Column('created_at', sa.DateTime(timezone=True), nullable=False),
+    sa.Column('updated_at', sa.DateTime(timezone=True), nullable=False),
     sa.ForeignKeyConstraint(['sta_id'], ['statuses.sta_id'], ),
     sa.PrimaryKeyConstraint('use_id')
     )

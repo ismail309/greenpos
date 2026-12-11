@@ -16,3 +16,8 @@ def login(
     service = AuthService(db)
 
     return service.login(login_data)
+
+
+@router.post("/register")
+def register():
+    pass
