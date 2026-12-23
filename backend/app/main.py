@@ -1,5 +1,5 @@
 from fastapi import FastAPI
-import app.core.models
+import app.database.registry
 from fastapi.middleware.cors import CORSMiddleware
 from app.features.auth.router import router as auth_router
 

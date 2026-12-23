@@ -1,4 +1,4 @@
-from app.core.database import database_url
+from app.database.session import database_url
 from sqlalchemy import create_engine
 from app.core.config import settings
 from logging.config import fileConfig
@@ -8,9 +8,8 @@ from sqlalchemy import pool
 
 from alembic import context
 
-from app.core.database import Base
-from app.shared.models import Status
-from app.features.auth.models import User
+from app.database.base import Base
+from app.database import registry  # noqa: F401
 
 # this is the Alembic Config object, which provides
 # access to the values within the .ini file in use.

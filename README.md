@@ -25,3 +25,32 @@ Setup Instructions
 Documentation Links
 
 License
+
+frontend-web
+│
+├── index.html
+│
+├── src
+│ │
+│ ├── main.tsx ← React entry point
+│ │
+│ ├── app ← Application setup
+│ │ ├── App.tsx
+│ │ ├── routes.tsx
+│ │ └── providers.tsx
+│ │
+│ ├── features ← Business modules
+│ │
+│ ├── shared ← Reusable code
+│ │ ├── components
+│ │ ├── hooks
+│ │ ├── utils
+│ │ └── types
+│ │
+│ ├── assets
+│ │
+│ └── styles
+│ └── globals.css
+│
+├── package.json
+└── vite.config.ts

@@ -1,1 +1,1 @@
-from app.features.auth.models import User
+from app.features.identity.models.user import User

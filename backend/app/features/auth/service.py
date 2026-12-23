@@ -1,7 +1,8 @@
 from fastapi import HTTPException, status
 from sqlalchemy.orm import Session
 
-from app.features.auth.repository import AuthRepository
+# from app.features.auth.repository import AuthRepository
+from app.features.identity.repository import UserRepository
 from app.features.auth.schemas import LoginRequest, Token
 from app.core.security import verify_password, create_access_token
 
@@ -9,11 +10,11 @@ from app.core.security import verify_password, create_access_token
 class AuthService:
 
     def __init__(self, db: Session):
-        self.repository = AuthRepository(db)
+        self.user_repo = UserRepository(db)
 
     def login(self, login_data: LoginRequest) -> Token:
 
-        user = self.repository.get_by_email(login_data.email)
+        user = self.user_repo.get_by_email(login_data.email)
 
         if not user:
             raise HTTPException(
@@ -27,7 +28,7 @@ class AuthService:
                 detail="Invalid email or password",
             )
 
-        if user.status.code != "act":
+        if user.status.type != "user" or user.status.code != "active":
             raise HTTPException(
                 status_code=status.HTTP_403_FORBIDDEN, detail="User account is inactive"
             )

@@ -14,13 +14,3 @@ class Token(BaseModel):
 
 class TokenPayload(BaseModel):
     sub: str
-
-
-class UserResponse(BaseModel):
-    model_config = ConfigDict(from_attributes=True)
-
-    uuid: UUID
-    email: EmailStr
-    first_name: str
-    last_name: str | None
-    status_code: str

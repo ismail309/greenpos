@@ -1,12 +1,9 @@
-import AppRoutes from "./routes/AppRoutes";
-import { Toaster } from "@/shared/components/ui/sonner";
-
-export default function App() {
+function App() {
   return (
-    <>
-      <AppRoutes />
-
-      <Toaster position="top-right" richColors duration={3000} />
-    </>
+    <div className="min-h-screen bg-green-800 flex items-center justify-center">
+      <h1 className="text-4xl font-bold text-white">GreenPOS</h1>
+    </div>
   );
 }
+
+export default App;
