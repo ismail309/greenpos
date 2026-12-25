@@ -65,6 +65,7 @@ const menuItems = [
     title: "Users",
     icon: UserCog,
     path: "/users",
+    adminOnly: true,
   },
 ];
 

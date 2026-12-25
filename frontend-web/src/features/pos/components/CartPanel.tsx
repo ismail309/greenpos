@@ -375,15 +375,6 @@ function CartPanel({
               paymentMethod,
               paidAmount,
               change,
-              store: {
-                organizationName: "Punjab Vegetable & Fruit Shop",
-                branchName: "Main Branch, Collge Road, Lahore",
-                contactNumber: "0300-1234567",
-                logoUrl: "/public/logo/logo-green.png",
-              },
-              gst: 0,
-              invoiceNumber: "INV-000001",
-              createdAt: new Date(),
             })
           }
           disabled={cart.length === 0}
@@ -392,7 +383,7 @@ function CartPanel({
             rounded-xl
             bg-green-700
             py-3
-            font-semibold
+            font-semibold   
             text-white
             disabled:opacity-50
           "

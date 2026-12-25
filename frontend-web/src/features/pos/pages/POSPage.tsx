@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { toast } from "sonner";
 
 import PageHeader from "@/shared/components/common/PageHeader";
@@ -6,7 +6,7 @@ import PageHeader from "@/shared/components/common/PageHeader";
 import ProductGrid from "../components/ProductGrid";
 import CartPanel from "../components/CartPanel";
 import ReceiptPreview from "../components/ReceiptPreview";
-import type { Product, CartItem, PaymentMethod, Sale } from "../types";
+import type { Product, CartItem, Sale } from "../types";
 
 function POSPage() {
   const [cart, setCart] = useState<CartItem[]>([]);
@@ -71,30 +71,76 @@ function POSPage() {
     );
   }
 
-  function removeItem(productId: number) {
-    setCart((previous) =>
-      previous.filter((item) => item.productId !== productId),
-    );
-  }
+  const removeItem = (productId: number) => {
+    setCart((prev) => {
+      const updatedCart = prev.filter((item) => item.productId !== productId);
 
-  const handleCompleteSale = (sale: Sale) => {
-    if (sale.items.length === 0) {
+      if (updatedCart.length === 0) {
+        setDiscount(0);
+        setPaidAmount(0);
+        setPaymentMethod("cash");
+      }
+
+      return updatedCart;
+    });
+  };
+
+  const handleCompleteSale = (checkoutSale: {
+    items: CartItem[];
+    subtotal: number;
+    discount: number;
+    total: number;
+    paymentMethod: "cash" | "jazzcash" | "easypaisa" | "bank_transfer";
+    paidAmount: number;
+    change: number;
+  }) => {
+    if (checkoutSale.items.length === 0) {
       toast.success("Cart is empty");
+
       return;
     }
+
+    const sale: Sale = {
+      invoiceNumber: `INV-${Date.now()}`,
+
+      createdAt: new Date(),
+
+      store: {
+        organizationName: "Punjab Vegetable & Fruit Shop",
+        branchName: "Main Branch, Collge Road, Lahore",
+        contactNumber: "0300-1234567",
+        logoUrl: "/public/logo/logo-green.png",
+      },
+
+      items: checkoutSale.items,
+
+      subtotal: checkoutSale.subtotal,
+
+      discount: checkoutSale.discount,
+
+      gst: 0,
+
+      total: checkoutSale.total,
+
+      paymentMethod: checkoutSale.paymentMethod,
+
+      paidAmount: checkoutSale.paidAmount,
+
+      change: checkoutSale.change,
+    };
+
     setCompletedSale(sale);
+
     setCart([]);
+
+    setDiscount(0);
+
+    setPaidAmount(0);
+
+    setPaymentMethod("cash");
 
     toast.success("Sale completed successfully");
   };
-
-  useEffect(() => {
-    if (cart.length === 0) {
-      setDiscount(0);
-      setPaidAmount(0);
-      setPaymentMethod("cash");
-    }
-  }, [cart]);
 
   return (
     <div className="space-y-6">

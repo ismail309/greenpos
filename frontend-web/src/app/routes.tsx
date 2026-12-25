@@ -32,7 +32,7 @@ const router = createBrowserRouter([
         element: <DashboardPage />,
       },
       {
-        path: "/pos",
+        path: "pos",
         element: <POSPage />,
       },
       {
